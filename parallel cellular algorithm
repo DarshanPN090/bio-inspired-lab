@@ -1,0 +1,28 @@
+import random
+
+# Objective function
+def fitness(x):
+    return (x - 3) ** 2
+
+# Initialize cells
+cells = [random.uniform(-10, 10) for _ in range(10)]
+
+# Parallel Cellular Algorithm
+for _ in range(100):
+
+    new_cells = cells.copy()
+
+    for i in range(len(cells)):
+        neighbors = cells[max(0, i-1):min(10, i+2)]
+
+        best = min(neighbors, key=fitness)
+
+        new_cells[i] = (cells[i] + best) / 2
+
+    cells = new_cells
+
+# Best solution
+best = min(cells, key=fitness)
+
+print("Best Solution:", best)
+print("Minimum Fitness:", fitness(best))

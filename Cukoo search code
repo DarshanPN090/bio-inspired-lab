@@ -1,0 +1,31 @@
+import random
+
+# Objective function
+def fitness(x):
+    return (x - 3) ** 2
+
+# Parameters
+nests = [random.uniform(-10, 10) for _ in range(10)]
+pa = 0.25
+iterations = 100
+
+# Cuckoo Search
+for i in range(iterations):
+
+    for j in range(len(nests)):
+        new = nests[j] + random.gauss(0, 1)
+
+        if -10 <= new <= 10 and fitness(new) < fitness(nests[j]):
+            nests[j] = new
+
+    # Abandon worst nests
+    nests.sort(key=fitness)
+
+    for j in range(int(pa * len(nests))):
+        nests[-(j+1)] = random.uniform(-10, 10)
+
+# Best solution
+best = min(nests, key=fitness)
+
+print("Best Solution:", best)
+print("Minimum Fitness:", fitness(best))

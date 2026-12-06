@@ -1,0 +1,35 @@
+import numpy as np
+
+# Objective function
+def fitness(x):
+    return (x - 3) ** 2
+
+# Parameters
+wolves = np.random.uniform(-10, 10, 10)
+iterations = 100
+
+# GWO algorithm
+for t in range(iterations):
+
+    wolves = sorted(wolves, key=fitness)
+
+    alpha, beta, delta = wolves[:3]
+
+    a = 2 - 2 * t / iterations
+
+    for i in range(len(wolves)):
+        A1 = 2 * a * np.random.rand() - a
+        A2 = 2 * a * np.random.rand() - a
+        A3 = 2 * a * np.random.rand() - a
+
+        X1 = alpha - A1 * abs(2 * np.random.rand() * alpha - wolves[i])
+        X2 = beta - A2 * abs(2 * np.random.rand() * beta - wolves[i])
+        X3 = delta - A3 * abs(2 * np.random.rand() * delta - wolves[i])
+
+        wolves[i] = (X1 + X2 + X3) / 3
+
+# Best solution
+best = min(wolves, key=fitness)
+
+print("Best Solution:", best)
+print("Minimum Fitness:", fitness(best))

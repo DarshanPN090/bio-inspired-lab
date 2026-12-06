@@ -1,0 +1,36 @@
+import random
+
+# Objective function
+def fitness(x):
+    return (x - 3) ** 2
+
+# Parameters
+population = [random.uniform(-10, 10) for _ in range(10)]
+mutation_rate = 0.1
+generations = 100
+
+# Gene Expression Algorithm
+for _ in range(generations):
+
+    population.sort(key=fitness)
+    new_population = population[:2]
+
+    while len(new_population) < 10:
+        p1, p2 = random.sample(population[:5], 2)
+
+        # Crossover
+        child = (p1 + p2) / 2
+
+        # Mutation
+        if random.random() < mutation_rate:
+            child += random.uniform(-1, 1)
+
+        new_population.append(child)
+
+    population = new_population
+
+# Best solution
+best = min(population, key=fitness)
+
+print("Best Solution:", best)
+print("Minimum Fitness:", fitness(best))
